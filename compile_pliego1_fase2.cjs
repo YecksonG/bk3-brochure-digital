@@ -116,10 +116,10 @@ const baseCss = `
   .cs-title {
     font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 42px; color: #0f172a; text-transform: uppercase;
   }
-  .cs-title span { color: #0284c7; }
+  .cs-title span { color: #0E87D2; }
   .cs-badge {
     font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 28px; color: #ffffff;
-    background: #0f172a; border: 2px solid #f59e0b; padding: 6px 20px; border-radius: 8px; text-transform: uppercase; letter-spacing: 1px;
+    background: #0f172a; border: 2px solid #F14825; padding: 6px 20px; border-radius: 8px; text-transform: uppercase; letter-spacing: 1px;
   }
   .cs-grid {
     display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
@@ -128,13 +128,13 @@ const baseCss = `
     background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 14px; padding: 24px 28px;
     display: flex; flex-direction: column; gap: 10px; position: relative; overflow: hidden;
   }
-  .cs-card.cs-chem { border-left: 10px solid #0284c7; }
-  .cs-card.cs-safe { border-left: 10px solid #16a34a; }
+  .cs-card.cs-chem { border-left: 10px solid #0E87D2; }
+  .cs-card.cs-safe { border-left: 10px solid #F14825; }
   .cs-card-k {
     font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 36px; color: #0f172a; text-transform: uppercase; letter-spacing: 0.5px;
   }
-  .cs-card-k span { color: #0284c7; }
-  .cs-safe .cs-card-k span { color: #16a34a; }
+  .cs-card-k span { color: #0E87D2; }
+  .cs-safe .cs-card-k span { color: #F14825; }
   .cs-card-v {
     font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 30px; line-height: 1.44; color: #334155; text-align: justify;
   }
@@ -154,14 +154,14 @@ const baseCss = `
   }
 
   .man-guarantee-strip {
-    background: #0369a1; border: 2.5px solid #0284c7; border-radius: 16px;
+    background: #0f172a; border: 2.5px solid #0E87D2; border-radius: 16px;
     padding: 18px 34px; display: flex; align-items: center; justify-content: space-between;
-    box-shadow: 0 8px 25px rgba(3, 105, 161, 0.25);
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.25);
   }
   .mg-left { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 38px; color: #fff; text-transform: uppercase; letter-spacing: 1px; }
-  .mg-left strong { font-weight: 900; }
+  .mg-left strong { font-weight: 900; color: #f59e0b; }
   .mg-right {
-    background: #fff; color: #0369a1; font-family: 'Barlow Condensed', sans-serif;
+    background: #F14825; color: #ffffff; font-family: 'Barlow Condensed', sans-serif;
     font-weight: 900; font-size: 36px; padding: 8px 24px; border-radius: 8px; letter-spacing: 1.5px; text-transform: uppercase;
   }
 `;
@@ -178,8 +178,8 @@ const page2IndexHtml = `
         <div class="dark-thumb"><img src="file://${kitAssets}/products/spot_moto.png" alt=""></div>
         <div class="dark-info">
           <div class="dark-title-row"><span class="dark-name">BK3 OCTANE BOOSTER MOTO</span><span class="dark-jump">PÁG. 04 →</span></div>
-          <div class="dark-tags-row"><span class="dtag-engine" style="background:#f14825;">MOTOS 2T &amp; 4T • 110cc - 200cc</span><span class="dtag-vol">250 ML</span></div>
-          <div class="dark-desc"><strong>Uso:</strong> Motos de baja compresión (110cc a 200cc), scooters y trabajo diario.</div>
+          <div class="dark-tags-row"><span class="dtag-engine" style="background:#f14825;">MOTOS 2T • 110cc - 200cc</span><span class="dtag-vol">250 ML</span></div>
+          <div class="dark-desc"><strong>Uso:</strong> Motos 2T de baja compresión (110cc a 200cc), scooters y trabajo diario.</div>
         </div>
       </div>
       <!-- 2. Clásico -->
