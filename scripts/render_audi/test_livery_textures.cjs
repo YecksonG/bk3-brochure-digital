@@ -157,6 +157,31 @@ async function testWindshieldBanner() {
     (r, g, b, a) => a > 200 && r > 220 && g > 220 && b > 220
   );
   assert.ok(pillarWhite > 3000, `Expected @FRESHCAR2019 left-side white pixels > 3000, got ${pillarWhite}`);
+
+  // Verify '/' top-to-bottom A-pillar slope (Instagram icon at top-right, text tail down-left)
+  const regionCentroidX = (y0, y1) => {
+    let sumX = 0;
+    let count = 0;
+    for (let y = y0; y < y1; y++) {
+      const rowOffset = y * info.width * 4;
+      for (let x = 40; x < 420; x++) {
+        const i = rowOffset + x * 4;
+        if (data[i + 3] > 200 && data[i] > 220 && data[i + 1] > 220 && data[i + 2] > 220) {
+          sumX += x;
+          count++;
+        }
+      }
+    }
+    return { count, meanX: count > 0 ? sumX / count : null };
+  };
+  const topCluster = regionCentroidX(260, 420);
+  const botCluster = regionCentroidX(650, 900);
+  assert.ok(topCluster.count > 800, `Expected top A-pillar icon cluster > 800 px, got ${topCluster.count}`);
+  assert.ok(botCluster.count > 1000, `Expected bottom A-pillar text cluster > 1000 px, got ${botCluster.count}`);
+  assert.ok(
+    topCluster.meanX > botCluster.meanX + 35,
+    `Expected '/' A-pillar slope (top meanX ${topCluster.meanX.toFixed(1)} > bottom meanX ${botCluster.meanX.toFixed(1)} + 35)`
+  );
 }
 
 async function testHoneycombGrille() {

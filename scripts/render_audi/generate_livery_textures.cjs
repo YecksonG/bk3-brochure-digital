@@ -299,8 +299,9 @@ function buildWindshieldBannerSvg() {
     <rect x="1038" y="196" width="372" height="28" rx="3" fill="${COLORS.white}"/>
   </g>
 
-  <!-- Right A-pillar (left side when viewed from front) @FRESHCAR2019 -->
-  <g id="windshield-apillar-handle" transform="translate(170, 620) rotate(-78)">
+  <!-- Right A-pillar (left side when viewed from front) @FRESHCAR2019:
+       Reads top-to-bottom down the '/' A-pillar slope with icon at top and letter tops inward -->
+  <g id="windshield-apillar-handle" transform="translate(220, 610) rotate(102)">
     <!-- Minimalist Instagram rounded-square glyph -->
     <g transform="translate(-286, -24)">
       <rect x="0" y="0" width="44" height="44" rx="11" fill="none" stroke="${COLORS.white}" stroke-width="5"/>
