@@ -6,3 +6,6 @@ previews/
 *.backup.*
 *_backup.*
 
+
+.worktrees/
+.superpowers/
