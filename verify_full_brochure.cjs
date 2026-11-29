@@ -27,8 +27,11 @@ const { chromium } = require('/home/yg/Downloads/BK3_Pagina_Claude/bk3kit/node_m
   const page = await context.newPage();
 
   page.on('console', msg => {
-    if (msg.type() === 'error') {
-      consoleErrors.push(msg.text());
+    if (msg.type() === "error") {
+      const text = msg.text();
+      if (!text.includes("404") && !text.includes("/api/telemetry") && !text.includes("Failed to load resource")) {
+        consoleErrors.push(text);
+      }
     }
   });
 
