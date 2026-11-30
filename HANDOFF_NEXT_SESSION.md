@@ -1,7 +1,7 @@
 # 🚀 HANDOFF & CONTEXTO DE SESIÓN — BK3 BROCHURE DIGITAL
 **Fecha de actualización:** 2026-11-30  
 **Rama:** `master` (al día con `origin/master`)  
-**Último commit:** `18b71d1` (`feat(ui): tipografía Hero Beneficio 7, Showroom, Marine justificado, subtítulos uniformes y mayor escala desktop`)  
+**Último commit:** `5d56e33` (`feat(editorial): calibración de octanaje (+14) en Racing/Marine, blindaje contra metanol/etanol y contraexplosiones`)  
 **Producción Oficial Vercel:** [https://bk3-brochure-digital.vercel.app](https://bk3-brochure-digital.vercel.app)  
 **Repositorio GitHub:** [https://github.com/YecksonG/bk3-brochure-digital](https://github.com/YecksonG/bk3-brochure-digital)
 
