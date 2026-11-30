@@ -27,3 +27,11 @@ run_devtools_memory_audit.cjs
 devtools_audit.cjs
 HANDOFF_NEXT_SESSION.md
 dns_override.cjs
+Propuesta_Economica_*
+BK3_Presentacion_*
+tasks/
+*.pdf
+*.pptx
+_archive/
+docs/
+

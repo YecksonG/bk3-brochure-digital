@@ -5,7 +5,11 @@
   "main": "index.js",
   "scripts": {
     "dev": "npx serve .",
-    "start": "npx serve ."
+    "start": "npx serve .",
+    "build:pliego1": "node compile_pliego1_fase2.cjs",
+    "build:products": "cd /home/yg/Downloads/BK3_Pagina_Claude/bk3kit && node src/build.cjs",
+    "build:sync": "node scripts/sync_pages.cjs",
+    "build": "node compile_pliego1_fase2.cjs && cd /home/yg/Downloads/BK3_Pagina_Claude/bk3kit && node src/build.cjs && cd /home/yg/BK3_Brochure_Digital && node scripts/sync_pages.cjs"
   },
   "keywords": [],
   "author": "",

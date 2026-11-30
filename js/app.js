@@ -166,14 +166,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Cuando se muestra la Página 2 (Índice de Todos los Productos)
     if (pageIndex === 1) {
-      // Revelación escalonada (stagger) de botellas de vitrina (si existen)
-      if (document.querySelector('.packshot-bottle')) {
-        gsap.fromTo('.packshot-bottle',
-          { y: -12, opacity: 0, scale: 0.88 },
-          { y: 0, opacity: 1, scale: 1, duration: 0.45, stagger: 0.04, ease: 'back.out(1.6)', clearProps: 'transform' }
-        );
-      }
-
       // Revelación escalonada táctil de tarjetas de producto
       if (document.querySelector('.cat-item-card')) {
         gsap.fromTo('.cat-item-card',
@@ -181,20 +173,6 @@ document.addEventListener('DOMContentLoaded', () => {
           { y: 0, opacity: 1, scale: 1, duration: 0.5, stagger: 0.05, ease: 'power3.out', clearProps: 'transform' }
         );
       }
-    }
-
-    // Animaciones opcionales para elementos marinos si existen
-    if (document.querySelector('.marine-hero-img')) {
-      gsap.fromTo('.marine-hero-img',
-        { scale: 0.88, opacity: 0, y: -12 },
-        { scale: 1, opacity: 1, y: 0, duration: 0.55, ease: 'back.out(1.5)', clearProps: 'transform' }
-      );
-    }
-    if (document.querySelector('.marine-benefit-item')) {
-      gsap.fromTo('.marine-benefit-item',
-        { x: 16, opacity: 0 },
-        { x: 0, opacity: 1, duration: 0.4, stagger: 0.035, ease: 'power2.out', clearProps: 'transform' }
-      );
     }
   }
 
@@ -668,7 +646,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Zona segura anti-missclick: toques cerca de la esquina inferior derecha pasan de página (solo en móvil)
         if (window.innerWidth <= 768) {
-          const pageEl = card.closest('.page-index-custom');
+          const pageEl = card.closest('.page-index-art');
           if (pageEl) {
             const pageRect = pageEl.getBoundingClientRect();
             const distFromRight = pageRect.right - touch.clientX;
@@ -691,7 +669,7 @@ document.addEventListener('DOMContentLoaded', () => {
     card.addEventListener('click', (e) => {
       // Zona segura anti-missclick para clicks táctiles sintéticos en esquina (solo en móvil)
       if (window.innerWidth <= 768) {
-        const pageEl = card.closest('.page-index-custom');
+        const pageEl = card.closest('.page-index-art');
         if (pageEl && e.clientX && e.clientY) {
           const pageRect = pageEl.getBoundingClientRect();
           const distFromRight = pageRect.right - e.clientX;
@@ -716,15 +694,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.key === 'Enter' || e.key === ' ') {
         handleCardNav(e);
       }
-    });
-  });
-
-  // Botellas en la vitrina superior de Página 2
-  const packshotBottles = document.querySelectorAll('.packshot-bottle');
-  packshotBottles.forEach(bottle => {
-    bottle.addEventListener('click', () => {
-      const targetPage = parseInt(bottle.getAttribute('data-target-page'), 10);
-      goToPage(targetPage);
     });
   });
 
@@ -822,39 +791,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (thumbsDrawer) thumbsDrawer.classList.remove('open');
     });
   });
-
-  // Botón CTA en Manifiesto Tecnológico (Página 3)
-  const manifestoBtns = document.querySelectorAll('.manifesto-cta-btn');
-  manifestoBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      if (e) e.preventDefault();
-      const targetAnchor = btn.getAttribute('data-target-anchor') || 'moto';
-      playPaperTurnSound();
-      goToPage(getPageIndexByAnchor(targetAnchor));
-    });
-  });
-
-  // Sincronizar dinámicamente números de página en los pills de salto del índice
-  function syncIndexPills() {
-    const allPages = Array.from(document.querySelectorAll('.page'));
-    productCards.forEach(card => {
-      const anchor = card.getAttribute('data-target-anchor');
-      if (anchor) {
-        const targetEl = document.querySelector(`.page[data-anchor="${anchor}"]`);
-        if (targetEl) {
-          const idx = allPages.indexOf(targetEl);
-          if (idx !== -1) {
-            const pill = card.querySelector('.cat-jump-pill');
-            if (pill) {
-              const pageNumStr = String(idx + 1).padStart(2, '0');
-              pill.innerHTML = `PÁG. ${pageNumStr} &#10148;`;
-            }
-          }
-        }
-      }
-    });
-  }
-  syncIndexPills();
 
   document.addEventListener('click', (e) => {
     if (thumbsDrawer && thumbsDrawer.classList.contains('open')) {
