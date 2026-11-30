@@ -118,9 +118,9 @@ document.addEventListener('DOMContentLoaded', () => {
       targetHeight = Math.min(maxHeight, Math.round(maxWidth / PAGE_ASPECT_RATIO));
       targetWidth = Math.round(targetHeight * PAGE_ASPECT_RATIO);
     } else {
-      // MODO ESCRITORIO / TABLET: Pliego de doble página (spread)
-      const maxWidthPerPage = Math.min((vpWidth - 70) / 2, 580);
-      const maxHeight = Math.min(vpHeight - 16, 780);
+      // MODO ESCRITORIO / TABLET: Pliego de doble página (spread) aprovechando el viewport sin tocar bordes
+      const maxWidthPerPage = Math.min((vpWidth - 136) / 2, 820);
+      const maxHeight = Math.min(vpHeight - 24, 1060);
 
       targetHeight = Math.min(maxHeight, Math.round(maxWidthPerPage / PAGE_ASPECT_RATIO));
       targetWidth = Math.round(targetHeight * PAGE_ASPECT_RATIO);

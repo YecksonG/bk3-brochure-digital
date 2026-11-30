@@ -161,7 +161,7 @@ const baseCss = `
     font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 68px; color: #F14825; line-height: 1;
   }
   .cs-kpi-lbl {
-    font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 30px; color: #ffffff; text-transform: uppercase; margin-top: 6px; letter-spacing: 0.5px;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 36px; color: #ffffff; text-transform: uppercase; margin-top: 8px; letter-spacing: 0.5px; line-height: 1.15;
   }
 
   .man-guarantee-strip {
