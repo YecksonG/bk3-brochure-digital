@@ -28,10 +28,10 @@ const baseCss = `
     flex-shrink: 0;
   }
   .header-badge {
-    font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 28px;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 38px;
     letter-spacing: 2px; text-transform: uppercase; color: #F14825;
     background: #0f172a; border: 2px solid #F14825;
-    padding: 6px 24px; border-radius: 6px; align-self: flex-start;
+    padding: 8px 28px; border-radius: 6px; align-self: flex-start;
   }
   .header-title {
     font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 56px;
