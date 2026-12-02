@@ -869,6 +869,23 @@ html, body {
   transform-origin: center center;
 }
 
+.product-3d-spot:hover,
+.product-3d-spot.touch-active {
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+.product-3d-spot.spot-dosage:hover,
+.product-3d-spot.spot-dosage.touch-active {
+  background: #f8fafc;
+  border-radius: 10px;
+}
+
+.product-3d-spot.spot-marine.spot-dosage:hover,
+.product-3d-spot.spot-marine.spot-dosage.touch-active {
+  background: #ffffff;
+}
+
 .product-3d-spot:hover .spot-bottle-img,
 .product-3d-spot.touch-active .spot-bottle-img {
   opacity: 1;
