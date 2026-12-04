@@ -972,6 +972,13 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+    // iOS WebKit: evitar que gesturestart/gesturechange cancelen touchmove con touchcancel
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach((evt) => {
+      document.addEventListener(evt, (e) => {
+        if (viewport.contains(e.target)) e.preventDefault();
+      }, { passive: false });
+    });
+
     // Pellizco con 2 dedos en capture sobre document (antes que StPageFlip o zonas táctiles)
     const getDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
 
