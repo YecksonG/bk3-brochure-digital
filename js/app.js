@@ -902,4 +902,157 @@ document.addEventListener('DOMContentLoaded', () => {
       }, { passive: true });
     });
   }
+
+  // ========================================================================
+  // ZOOM INTERNO DEL BROCHURE (PELLIZCO 2 DEDOS + BOTÓN EN PC, BARRAS FIJAS)
+  // ========================================================================
+  (function initFlipbookZoom() {
+    const wrapper = document.getElementById('flipbookWrapper');
+    const viewport = document.querySelector('.viewer-viewport');
+    const btnZoom = document.getElementById('btnZoom');
+    if (!wrapper || !viewport) return;
+
+    let scale = 1;
+    let tx = 0;
+    let ty = 0;
+    const MIN_SCALE = 1;
+    const MAX_SCALE = 2.8;
+
+    let pinchStartDist = 0;
+    let pinchStartScale = 1;
+    let isPanning = false;
+    let panStartX = 0;
+    let panStartY = 0;
+    let panOriginX = 0;
+    let panOriginY = 0;
+
+    function clampPan() {
+      if (scale <= 1.02) {
+        tx = 0;
+        ty = 0;
+        return;
+      }
+      const rect = wrapper.getBoundingClientRect();
+      const baseW = rect.width / scale;
+      const baseH = rect.height / scale;
+      const maxX = Math.max(0, (baseW * (scale - 1)) * 0.55);
+      const maxY = Math.max(0, (baseH * (scale - 1)) * 0.55);
+      tx = Math.max(-maxX, Math.min(maxX, tx));
+      ty = Math.max(-maxY, Math.min(maxY, ty));
+    }
+
+    function applyTransform(instant) {
+      if (instant) wrapper.classList.add('is-zooming');
+      else wrapper.classList.remove('is-zooming');
+
+      clampPan();
+      wrapper.style.transform = scale <= 1.02
+        ? ''
+        : `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+
+      const zoomed = scale > 1.02;
+      wrapper.classList.toggle('is-zoomed', zoomed);
+      if (btnZoom) btnZoom.classList.toggle('is-active', zoomed);
+    }
+
+    function resetZoom() {
+      scale = 1;
+      tx = 0;
+      ty = 0;
+      applyTransform(false);
+    }
+
+    if (btnZoom) {
+      btnZoom.addEventListener('click', () => {
+        if (scale > 1.02) resetZoom();
+        else {
+          scale = 1.85;
+          applyTransform(false);
+        }
+      });
+    }
+
+    // Pellizco con 2 dedos (sin doble toque para no interferir al pasar páginas rápido)
+    const getDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+
+    viewport.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        e.stopPropagation();
+        isPanning = false;
+        pinchStartDist = getDist(e.touches[0], e.touches[1]);
+        pinchStartScale = scale;
+      } else if (e.touches.length === 1 && scale > 1.02 && wrapper.contains(e.target)) {
+        e.stopPropagation();
+        isPanning = true;
+        panStartX = e.touches[0].clientX;
+        panStartY = e.touches[0].clientY;
+        panOriginX = tx;
+        panOriginY = ty;
+      }
+    }, { capture: true, passive: false });
+
+    viewport.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 2 && pinchStartDist > 0) {
+        e.preventDefault();
+        e.stopPropagation();
+        const dist = getDist(e.touches[0], e.touches[1]);
+        scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, pinchStartScale * (dist / pinchStartDist)));
+        applyTransform(true);
+      } else if (e.touches.length === 1 && isPanning && scale > 1.02) {
+        e.preventDefault();
+        e.stopPropagation();
+        tx = panOriginX + (e.touches[0].clientX - panStartX);
+        ty = panOriginY + (e.touches[0].clientY - panStartY);
+        applyTransform(true);
+      }
+    }, { capture: true, passive: false });
+
+    viewport.addEventListener('touchend', (e) => {
+      if (e.touches.length < 2) pinchStartDist = 0;
+      if (e.touches.length === 0) {
+        isPanning = false;
+        if (scale <= 1.05) resetZoom();
+        else applyTransform(false);
+      }
+    }, { capture: true });
+
+    // Pan con mouse en escritorio cuando hay zoom
+    wrapper.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && scale > 1.02) {
+        e.stopPropagation();
+        isPanning = true;
+        panStartX = e.clientX;
+        panStartY = e.clientY;
+        panOriginX = tx;
+        panOriginY = ty;
+      }
+    }, { capture: true });
+
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'mouse' && isPanning && scale > 1.02) {
+        tx = panOriginX + (e.clientX - panStartX);
+        ty = panOriginY + (e.clientY - panStartY);
+        applyTransform(true);
+      }
+    });
+
+    window.addEventListener('pointerup', (e) => {
+      if (e.pointerType === 'mouse' && isPanning) {
+        isPanning = false;
+        applyTransform(false);
+      }
+    });
+
+    // Ctrl + rueda o pinch de trackpad en escritorio
+    viewport.addEventListener('wheel', (e) => {
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault();
+        const delta = -e.deltaY * 0.004;
+        scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, scale + delta));
+        if (scale <= 1.02) resetZoom();
+        else applyTransform(true);
+      }
+    }, { passive: false });
+  })();
 });

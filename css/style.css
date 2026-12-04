@@ -849,6 +849,28 @@ html, body {
   100% { transform: scale(1.15); opacity: 0; }
 }
 
+/* Zoom interno exclusivo del brochure (barras y flechas quedan fijas) */
+.flipbook-container {
+  transform-origin: center center;
+  will-change: transform;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.flipbook-container.is-zooming {
+  transition: none !important;
+}
+.flipbook-container.is-zoomed {
+  cursor: grab;
+  touch-action: none;
+}
+.flipbook-container.is-zoomed:active {
+  cursor: grabbing;
+}
+.tool-btn.is-active {
+  background: rgba(241, 72, 37, 0.22);
+  border-color: #F14825;
+  color: #ffffff;
+}
+
 /* --------------------------------------------------------------------------
    INTERACCIÓN 3D EN CADA PRODUCTO DE LAS PÁGINAS SIGUIENTES
    Calibración 100% milimétrica pixel-por-pixel sobre la botella original
