@@ -972,10 +972,11 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // Pellizco con 2 dedos (sin doble toque para no interferir al pasar páginas rápido)
+    // Pellizco con 2 dedos en capture sobre document (antes que StPageFlip o zonas táctiles)
     const getDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
 
-    viewport.addEventListener('touchstart', (e) => {
+    document.addEventListener('touchstart', (e) => {
+      if (!viewport.contains(e.target)) return;
       if (e.touches.length === 2) {
         e.preventDefault();
         e.stopPropagation();
@@ -992,7 +993,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }, { capture: true, passive: false });
 
-    viewport.addEventListener('touchmove', (e) => {
+    document.addEventListener('touchmove', (e) => {
       if (e.touches.length === 2 && pinchStartDist > 0) {
         e.preventDefault();
         e.stopPropagation();
@@ -1008,7 +1009,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }, { capture: true, passive: false });
 
-    viewport.addEventListener('touchend', (e) => {
+    document.addEventListener('touchend', (e) => {
       if (e.touches.length < 2) pinchStartDist = 0;
       if (e.touches.length === 0) {
         isPanning = false;
@@ -1017,19 +1018,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }, { capture: true });
 
-    // Bloquear mousedown/mousemove/pointerdown/pointermove de StPageFlip cuando hay zoom
-    ['mousedown', 'mousemove', 'mouseup', 'pointerdown', 'pointermove', 'pointerup'].forEach(evtName => {
-      wrapper.addEventListener(evtName, (e) => {
-        if (scale > 1.02) {
-          e.stopPropagation();
-        }
-      }, { capture: true });
-    });
-
-    // Pan con mouse en escritorio cuando hay zoom
+    // Pan con mouse en escritorio cuando hay zoom (#flipbook tiene pointer-events: none en .is-zoomed)
     wrapper.addEventListener('mousedown', (e) => {
       if (e.button === 0 && scale > 1.02) {
         e.preventDefault();
+        e.stopPropagation();
         isPanning = true;
         panStartX = e.clientX;
         panStartY = e.clientY;
@@ -1040,6 +1033,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.addEventListener('mousemove', (e) => {
       if (isPanning && scale > 1.02) {
+        e.preventDefault();
         tx = panOriginX + (e.clientX - panStartX);
         ty = panOriginY + (e.clientY - panStartY);
         applyTransform(true);

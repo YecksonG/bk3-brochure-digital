@@ -851,7 +851,8 @@ html, body {
 
 /* Zoom interno exclusivo del brochure (barras y flechas quedan fijas) */
 .viewer-viewport,
-.flipbook-container {
+.flipbook-container,
+.flipbook-container * {
   touch-action: none;
 }
 .flipbook-container {
@@ -864,7 +865,9 @@ html, body {
 }
 .flipbook-container.is-zoomed {
   cursor: grab;
-  touch-action: none;
+}
+.flipbook-container.is-zoomed #flipbook {
+  pointer-events: none !important;
 }
 .flipbook-container.is-zoomed:active {
   cursor: grabbing;
