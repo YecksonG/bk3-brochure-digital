@@ -972,12 +972,29 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // iOS WebKit: evitar que gesturestart/gesturechange cancelen touchmove con touchcancel
-    ['gesturestart', 'gesturechange', 'gestureend'].forEach((evt) => {
-      document.addEventListener(evt, (e) => {
-        if (viewport.contains(e.target)) e.preventDefault();
-      }, { passive: false });
-    });
+    // iOS WebKit: usar gesturestart/gesturechange directamente para pinch de 2 dedos
+    let gestureStartScale = 1;
+    document.addEventListener('gesturestart', (e) => {
+      if (!viewport.contains(e.target)) return;
+      e.preventDefault();
+      isPanning = false;
+      gestureStartScale = scale;
+    }, { passive: false });
+
+    document.addEventListener('gesturechange', (e) => {
+      if (!viewport.contains(e.target)) return;
+      e.preventDefault();
+      isPanning = false;
+      scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, gestureStartScale * e.scale));
+      applyTransform(true);
+    }, { passive: false });
+
+    document.addEventListener('gestureend', (e) => {
+      if (!viewport.contains(e.target)) return;
+      e.preventDefault();
+      if (scale <= 1.05) resetZoom();
+      else applyTransform(false);
+    }, { passive: false });
 
     // Pellizco con 2 dedos en capture sobre document (antes que StPageFlip o zonas táctiles)
     const getDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
