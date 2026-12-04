@@ -1017,10 +1017,19 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }, { capture: true });
 
+    // Bloquear mousedown/mousemove/pointerdown/pointermove de StPageFlip cuando hay zoom
+    ['mousedown', 'mousemove', 'mouseup', 'pointerdown', 'pointermove', 'pointerup'].forEach(evtName => {
+      wrapper.addEventListener(evtName, (e) => {
+        if (scale > 1.02) {
+          e.stopPropagation();
+        }
+      }, { capture: true });
+    });
+
     // Pan con mouse en escritorio cuando hay zoom
-    wrapper.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'mouse' && scale > 1.02) {
-        e.stopPropagation();
+    wrapper.addEventListener('mousedown', (e) => {
+      if (e.button === 0 && scale > 1.02) {
+        e.preventDefault();
         isPanning = true;
         panStartX = e.clientX;
         panStartY = e.clientY;
@@ -1029,16 +1038,16 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }, { capture: true });
 
-    window.addEventListener('pointermove', (e) => {
-      if (e.pointerType === 'mouse' && isPanning && scale > 1.02) {
+    window.addEventListener('mousemove', (e) => {
+      if (isPanning && scale > 1.02) {
         tx = panOriginX + (e.clientX - panStartX);
         ty = panOriginY + (e.clientY - panStartY);
         applyTransform(true);
       }
     });
 
-    window.addEventListener('pointerup', (e) => {
-      if (e.pointerType === 'mouse' && isPanning) {
+    window.addEventListener('mouseup', () => {
+      if (isPanning) {
         isPanning = false;
         applyTransform(false);
       }

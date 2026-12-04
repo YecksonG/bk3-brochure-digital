@@ -850,6 +850,10 @@ html, body {
 }
 
 /* Zoom interno exclusivo del brochure (barras y flechas quedan fijas) */
+.viewer-viewport,
+.flipbook-container {
+  touch-action: none;
+}
 .flipbook-container {
   transform-origin: center center;
   will-change: transform;
