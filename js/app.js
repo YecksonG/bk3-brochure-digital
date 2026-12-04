@@ -948,7 +948,7 @@ document.addEventListener('DOMContentLoaded', () => {
       clampPan();
       wrapper.style.transform = scale <= 1.02
         ? ''
-        : `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+        : `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${scale.toFixed(3)})`;
 
       const zoomed = scale > 1.02;
       wrapper.classList.toggle('is-zoomed', zoomed);
