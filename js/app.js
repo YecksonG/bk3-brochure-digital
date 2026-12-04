@@ -972,9 +972,20 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+    const debugMode = new URLSearchParams(window.location.search).has('debug');
+    let debugEl = null;
+    if (debugMode) {
+      debugEl = document.createElement('div');
+      debugEl.style.cssText = 'position:fixed;top:64px;left:8px;z-index:99999;background:rgba(0,0,0,0.85);color:#0f0;font:11px/1.3 monospace;padding:4px 8px;border-radius:4px;pointer-events:none;';
+      debugEl.textContent = 'zoom7 ready';
+      document.body.appendChild(debugEl);
+    }
+    const logDbg = (msg) => { if (debugEl) debugEl.textContent = msg; };
+
     // iOS WebKit: usar gesturestart/gesturechange directamente para pinch de 2 dedos
     let gestureStartScale = 1;
     document.addEventListener('gesturestart', (e) => {
+      logDbg(`gs in:${viewport.contains(e.target)} s:${e.scale}`);
       if (!viewport.contains(e.target)) return;
       e.preventDefault();
       isPanning = false;
@@ -982,6 +993,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: false });
 
     document.addEventListener('gesturechange', (e) => {
+      logDbg(`gc s:${e.scale?.toFixed(2)} sc:${scale.toFixed(2)}`);
       if (!viewport.contains(e.target)) return;
       e.preventDefault();
       isPanning = false;
