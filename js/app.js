@@ -976,8 +976,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const getDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
 
     document.addEventListener('touchstart', (e) => {
-      if (!viewport.contains(e.target)) return;
       if (e.touches.length === 2) {
+        const inViewport = viewport.contains(e.target) ||
+          viewport.contains(e.touches[0].target) ||
+          viewport.contains(e.touches[1].target);
+        if (!inViewport) return;
         e.preventDefault();
         e.stopPropagation();
         isPanning = false;
@@ -994,10 +997,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { capture: true, passive: false });
 
     document.addEventListener('touchmove', (e) => {
-      if (e.touches.length === 2 && pinchStartDist > 0) {
+      if (e.touches.length === 2) {
+        const inViewport = viewport.contains(e.target) ||
+          viewport.contains(e.touches[0].target) ||
+          viewport.contains(e.touches[1].target);
+        if (!inViewport && pinchStartDist === 0) return;
         e.preventDefault();
         e.stopPropagation();
+        isPanning = false;
         const dist = getDist(e.touches[0], e.touches[1]);
+        if (pinchStartDist === 0) {
+          pinchStartDist = dist;
+          pinchStartScale = scale;
+          return;
+        }
         scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, pinchStartScale * (dist / pinchStartDist)));
         applyTransform(true);
       } else if (e.touches.length === 1 && isPanning && scale > 1.02) {
