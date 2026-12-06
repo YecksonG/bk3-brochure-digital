@@ -869,6 +869,9 @@ html, body {
 .flipbook-container.is-zoomed #flipbook {
   pointer-events: none !important;
 }
+.viewer-viewport:has(.is-zoomed) .touch-zone {
+  pointer-events: none !important;
+}
 .flipbook-container.is-zoomed:active {
   cursor: grabbing;
 }
@@ -2320,10 +2323,12 @@ html, body {
     display: none;
   }
 
-  /* En móvil el libro siempre está centrado y a ancho completo */
+  /* En móvil el libro siempre está centrado y a ancho completo (salvo con zoom activo) */
   .flipbook-container {
-    transform: none !important;
     width: 100%;
+  }
+  .flipbook-container:not(.is-zoomed) {
+    transform: none !important;
   }
 
   .cover-open-btn {

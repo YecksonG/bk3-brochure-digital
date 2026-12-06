@@ -139,8 +139,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // --------------------------------------------------------------------------
   function updateSpreadCentering(pageIndex) {
     if (window.innerWidth <= 768) {
-      // En móvil siempre es página simple centrada
-      if (flipWrapper) flipWrapper.style.transform = 'none';
+      // En móvil siempre es página simple centrada (salvo si hay zoom activo)
+      if (flipWrapper && !flipWrapper.classList.contains('is-zoomed')) {
+        flipWrapper.style.transform = 'none';
+      }
       return;
     }
 
@@ -1022,7 +1024,7 @@ document.addEventListener('DOMContentLoaded', () => {
         isPanning = false;
         pinchStartDist = getDist(e.touches[0], e.touches[1]);
         pinchStartScale = scale;
-      } else if (e.touches.length === 1 && scale > 1.02 && wrapper.contains(e.target)) {
+      } else if (e.touches.length === 1 && scale > 1.02 && viewport.contains(e.target) && !e.target.closest('.nav-arrow')) {
         e.stopPropagation();
         isPanning = true;
         panStartX = e.touches[0].clientX;
