@@ -864,6 +864,7 @@ html, body {
 }
 .flipbook-container.is-zoomed {
   cursor: grab;
+  perspective: none !important;
 }
 .flipbook-container.is-zoomed #flipbook {
   pointer-events: none !important;
